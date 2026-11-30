@@ -1,0 +1,888 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>B9A3-Hockeys</title>
+
+    <link rel="shortcut icon" href="images/favicon.avif" type="image/x-icon">
+
+    <!--Tailwind and Daisy UI CDN-->
+
+    <link href="https://cdn.jsdelivr.net/npm/daisyui@5" rel="stylesheet" type="text/css" />
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    
+    <!-- Google Font: Manrope -->
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+    href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet">
+
+    <!-- Font Awesome CDN -->
+
+    <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <style>
+
+    /* Mobile Menu */
+
+    #menu-toggle:checked ~ .mobile-nav {
+        display: flex;
+    }
+
+    /* Hero Slider */
+
+    .hero-track {
+        display: flex;
+        width: 300%;
+        transition: transform 0.5s ease-in-out;
+    }
+
+    .hero-slide {
+        width: 33.333333%;
+        flex-shrink: 0;
+    }
+
+    #slide-1:checked ~ .hero-slider .hero-track {
+        transform: translateX(0);
+    }
+
+    #slide-2:checked ~ .hero-slider .hero-track {
+        transform: translateX(-33.333333%);
+    }
+
+    #slide-3:checked ~ .hero-slider .hero-track {
+        transform: translateX(-66.666667%);
+    }
+
+    .slider-arrow {
+        display: none;
+    }
+
+    #slide-1:checked ~ .hero-slider .arrow-1,
+    #slide-2:checked ~ .hero-slider .arrow-2,
+    #slide-3:checked ~ .hero-slider .arrow-3 {
+        display: flex;
+    }
+    </style>
+
+
+
+
+</head>
+<body>
+
+<!-- Navbar Section -->
+
+<header class="max-w-7xl mx-auto px-5">
+
+    <!-- Mobile Menu Toggle -->
+    <input type="checkbox" id="menu-toggle" class="hidden">
+
+    <!-- Main Navbar -->
+    <div class="grid grid-cols-[auto_1fr_auto] md:grid-cols-[1fr_auto_1fr] items-center min-h-24 gap-3">
+
+        <!-- Mobile Hamburger -->
+        <label for="menu-toggle"
+            class="md:hidden cursor-pointer text-xl text-[#131318]">
+            <i class="fa-solid fa-bars-staggered"></i>
+        </label>
+
+        <!-- Website Logo -->
+        <a href="#home"
+            class="text-2xl md:text-3xl font-extrabold text-[#131318] justify-self-left md:justify-self-start">
+            Hockey<span class="text-[#FF4240]">'</span>s
+        </a>
+
+        <!-- Desktop Navigation -->
+        <nav class="hidden md:flex items-center gap-7">
+
+            <a href="#home" class="text-[#FF4240] font-bold">
+                Home
+            </a>
+
+            <a href="#about" class="text-[#424247] hover:text-[#FF4240]">
+                About
+            </a>
+
+            <a href="#programs" class="text-[#424247] hover:text-[#FF4240]">
+                Pages
+            </a>
+
+            <a href="#products" class="text-[#424247] hover:text-[#FF4240]">
+                Blog
+            </a>
+
+            <a href="#contact" class="text-[#424247] hover:text-[#FF4240]">
+                Contact
+            </a>
+
+        </nav>
+
+        <!-- Search and Get Ticket -->
+        <div class="flex items-center justify-end gap-5">
+
+            <!-- Search Icon -->
+            <button aria-label="Search"
+                class="hidden md:block text-[#131318]">
+                <i class="fa-solid fa-magnifying-glass"></i>
+            </button>
+
+            <!-- Get Ticket btn -->
+            <a href="#contact"
+                class="btn bg-[#FF4240] hover:bg-[#e93634] text-white border-none rounded-lg px-5 md:px-7">
+                Get Ticket
+            </a>
+
+        </div>
+
+    </div>
+
+    <!-- Mobile Navigation -->
+    <nav class="mobile-nav hidden flex-col gap-4 pb-5 md:hidden">
+
+        <a href="#home" class="text-[#FF4240] font-bold">Home</a>
+        <a href="#about" class="text-[#424247]">About</a>
+        <a href="#programs" class="text-[#424247]">Pages</a>
+        <a href="#products" class="text-[#424247]">Blog</a>
+        <a href="#contact" class="text-[#424247]">Contact</a>
+
+        <a href="#search" class="text-[#424247]">
+            <i class="fa-solid fa-magnifying-glass mr-2"></i> Search
+        </a>
+
+    </nav>
+
+</header>
+
+
+<main>
+
+    <!-- Hero Banner Slider Section -->
+
+    <section id="home" class="max-w-7xl mx-auto px-5 mt-2 mb-10 md:mb-16">
+
+    <!-- Slider Controls -->
+    <input type="radio" name="hero-slide" id="slide-1" checked class="hidden">
+    <input type="radio" name="hero-slide" id="slide-2" class="hidden">
+    <input type="radio" name="hero-slide" id="slide-3" class="hidden">
+
+    <!-- Hero Slider -->
+    <div class="hero-slider relative overflow-hidden rounded-xl md:rounded-2xl">
+
+        <div class="hero-track">
+
+            <div class="hero-slide relative flex flex-col md:block">
+
+                <img src="images/1.png"
+                    alt="Hockey players celebrating on the ice"
+                    class="w-full h-[136px] sm:h-[200px] md:h-[450px] object-cover rounded-xl md:rounded-2xl">
+
+                <!-- Hero Badge -->
+                <div class="relative mt-2 md:mt-0 md:absolute md:bottom-8 md:right-8
+                    bg-[#131318] text-white rounded-xl p-3 md:p-6
+                    w-full md:w-[500px]">
+
+                    <h1 class="text-xs md:text-2xl font-extrabold mb-2">
+                        Meet all the heroes from the field
+                    </h1>
+
+                    <p class="text-[10px] md:text-sm text-white/80 leading-4 md:leading-6">
+                        Discover our hockey players, experienced coaches
+                        and the dedication that brings our club together.
+                        Be part of the excitement on and off the field.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="hero-slide relative flex flex-col md:block">
+
+                <img src="images/2.png"
+                    alt="Hockey players training together"
+                    class="w-full h-[136px] sm:h-[200px] md:h-[450px] object-cover rounded-xl md:rounded-2xl">
+
+                <!-- Hero Badge -->
+                <div class="relative mt-2 md:mt-0 md:absolute md:bottom-8 md:right-8
+                    bg-[#131318] text-white rounded-xl p-3 md:p-6
+                    w-full md:w-[500px]">
+
+                    <h2 class="text-xs md:text-2xl font-extrabold mb-2">
+                        Build Your Hockey Skills
+                    </h2>
+
+                    <p class="text-[10px] md:text-sm text-white/80 leading-4 md:leading-6">
+                        Improve your game through dedicated practice,
+                        professional guidance and teamwork.
+                        Every training session moves you forward.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="hero-slide relative flex flex-col md:block">
+
+                <img src="images/3.png"
+                    alt="Hockey team celebrating a victory"
+                    class="w-full h-[136px] sm:h-[200px] md:h-[450px] object-cover rounded-xl md:rounded-2xl">
+
+                <!-- Hero Badge -->
+                <div class="relative mt-2 md:mt-0 md:absolute md:bottom-8 md:right-8
+                    bg-[#131318] text-white rounded-xl p-3 md:p-6
+                    w-full md:w-[500px]">
+
+                    <h2 class="text-xs md:text-2xl font-extrabold mb-2">
+                        Be Part of Our Hockey Club
+                    </h2>
+
+                    <p class="text-[10px] md:text-sm text-white/80 leading-4 md:leading-6">
+                        Join a team that values discipline,
+                        sportsmanship and passion for hockey.
+                        Together, we achieve more.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Slider Arrows -->
+        <div class="arrow-1 slider-arrow absolute top-[102px] md:top-auto md:bottom-5 left-1/2 -translate-x-1/2 md:left-5 md:translate-x-0 gap-2 z-10">
+
+            <label for="slide-3"
+                class="btn btn-circle btn-xs md:btn-sm bg-[#131318] text-white border-none">
+                <i class="fa-solid fa-chevron-left"></i>
+            </label>
+
+            <label for="slide-2"
+                class="btn btn-circle btn-xs md:btn-sm bg-[#131318] text-white border-none">
+                <i class="fa-solid fa-chevron-right"></i>
+            </label>
+
+        </div>
+
+        <div class="arrow-2 slider-arrow absolute top-[102px] md:top-auto md:bottom-5 left-1/2 -translate-x-1/2 md:left-5 md:translate-x-0 gap-2 z-10">
+
+            <label for="slide-1"
+                class="btn btn-circle btn-xs md:btn-sm bg-[#131318] text-white border-none">
+                <i class="fa-solid fa-chevron-left"></i>
+            </label>
+
+            <label for="slide-3"
+                class="btn btn-circle btn-xs md:btn-sm bg-[#131318] text-white border-none">
+                <i class="fa-solid fa-chevron-right"></i>
+            </label>
+
+        </div>
+
+        <div class="arrow-3 slider-arrow absolute top-[102px] md:top-auto md:bottom-5 left-1/2 -translate-x-1/2 md:left-5 md:translate-x-0 gap-2 z-10">
+
+            <label for="slide-2"
+                class="btn btn-circle btn-xs md:btn-sm bg-[#131318] text-white border-none">
+                <i class="fa-solid fa-chevron-left"></i>
+            </label>
+
+            <label for="slide-1"
+                class="btn btn-circle btn-xs md:btn-sm bg-[#131318] text-white border-none">
+                <i class="fa-solid fa-chevron-right"></i>
+            </label>
+
+        </div>
+
+    </div>
+
+    </section>
+
+    <!-- Professional Hockeys Club Section -->
+
+    <section id="about" class="max-w-7xl mx-auto px-5 py-10 md:py-12 border-y border-dashed border-[#E7E7E7]">
+
+    <!-- Section Heading -->
+    <div class="text-center mb-10">
+
+        <h2 class="text-2xl md:text-3xl font-extrabold text-[#131318] mb-4">
+            Professional Hockeys Club
+        </h2>
+
+        <p class="text-sm text-[#131318]/60 leading-6 max-w-2xl mx-auto">
+            Our club provides dedicated facilities, experienced coaching
+            and quality training to help every hockey player improve
+            their skills and grow with the team.
+        </p>
+
+    </div>
+
+
+    <!-- Four Progress bars -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 lg:gap-6">
+
+        <!-- Progress bar 1 -->
+        <div class="flex flex-col items-center text-center">
+
+            <!-- Progress Ring -->
+            <div class="radial-progress text-[#FF4240]"
+                style="--value:87; --size:6rem; --thickness:5px;"
+                role="progressbar"
+                aria-valuenow="87"
+                aria-valuemin="0"
+                aria-valuemax="100">
+                <span class="text-xl font-extrabold text-[#131318]">87%</span>
+            </div>
+
+            <!-- Details -->
+            <h3 class="text-base font-bold text-[#131318] mt-4 mb-2">
+                Prayer Facility
+            </h3>
+
+            <p class="text-sm text-[#131318]/60 leading-6 max-w-[220px]">
+                A welcoming space for players to pray and reflect.
+            </p>
+
+        </div>
+
+
+        <!-- Progress bar 2 -->
+        <div class="flex flex-col items-center text-center">
+
+            <!-- Progress Ring -->
+            <div class="radial-progress text-[#49D293]"
+                style="--value:95; --size:6rem; --thickness:5px;"
+                role="progressbar"
+                aria-valuenow="95"
+                aria-valuemin="0"
+                aria-valuemax="100">
+                <span class="text-xl font-extrabold text-[#131318]">95%</span>
+            </div>
+
+            <!-- Details -->
+            <h3 class="text-base font-bold text-[#131318] mt-4 mb-2">
+                Experienced Coach
+            </h3>
+
+            <p class="text-sm text-[#131318]/60 leading-6 max-w-[220px]">
+                Skilled coaches guide players through focused training.
+            </p>
+
+        </div>
+
+
+        <!-- Progress bar 3 -->
+        <div class="flex flex-col items-center text-center">
+
+            <!-- Progress Ring -->
+           <div class="radial-progress text-[#FFB546]"
+                style="--value:90; --size:6rem; --thickness:5px;"
+                role="progressbar"
+                aria-valuenow="90"
+                aria-valuemin="0"
+                aria-valuemax="100">
+                <span class="text-xl font-extrabold text-[#131318]">90%</span>
+            </div>
+
+            <!-- Details -->
+            <h3 class="text-base font-bold text-[#131318] mt-4 mb-2">
+                Senior Player
+            </h3>
+
+            <p class="text-sm text-[#131318]/60 leading-6 max-w-[220px]">
+                Experienced players bring leadership to every match.
+            </p>
+
+        </div>
+
+
+        <!-- Progress bar 4 -->
+        <div class="flex flex-col items-center text-center">
+
+            <!-- Progress Ring -->
+            <div class="radial-progress text-[#4C8DF1]"
+                style="--value:80; --size:6rem; --thickness:5px;"
+                role="progressbar"
+                aria-valuenow="80"
+                aria-valuemin="0"
+                aria-valuemax="100">
+                <span class="text-xl font-extrabold text-[#131318]">80%</span>
+            </div>
+
+            <!-- Details -->
+            <h3 class="text-base font-bold text-[#131318] mt-4 mb-2">
+                Training Ground
+            </h3>
+
+            <p class="text-sm text-[#131318]/60 leading-6 max-w-[220px]">
+                Quality practice space helps the team improve every day.
+            </p>
+
+        </div>
+
+
+    </div>
+
+    </section>
+
+    <!-- Program Sections -->
+
+    <section id="programs" class="max-w-7xl mx-auto px-5 py-12 md:py-16 border-b border-dashed border-[#E7E7E7]">
+
+    <!-- Section Heading -->
+    <div class="text-center mb-8 md:mb-10">
+
+        <h2 class="text-2xl md:text-3xl font-extrabold text-[#131318] mb-4">
+            Program Sections
+        </h2>
+
+        <p class="text-sm text-[#131318]/60 leading-6 max-w-2xl mx-auto">
+            Explore our hockey programs designed for different age groups
+            and skill levels. From beginner training to professional
+            development, there is a place for every player.
+        </p>
+
+    </div>
+
+    <!-- Program Cards Grid -->
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+        <!-- Card 1 -->
+        <div class="relative min-h-[240px] md:min-h-[338px] rounded-xl overflow-hidden flex items-end">
+
+            <img src="images/2.png"
+                alt="Young hockey players practising"
+                class="absolute inset-0 w-full h-full object-cover">
+
+            <div class="absolute inset-0 bg-black/50"></div>
+
+            <!-- Card Content -->
+            <div class="relative z-10 p-6 md:p-8 text-white">
+
+                <h3 class="text-xl md:text-2xl font-extrabold mb-3">
+                    Junior Program
+                </h3>
+
+                <p class="text-xs md:text-sm leading-6 mb-4 max-w-md">
+                    Help young players build strong hockey fundamentals,
+                    improve coordination and develop teamwork through
+                    enjoyable and structured training sessions.
+                </p>
+
+                <a href="#contact"
+                    class="btn btn-sm bg-[#FF4240] hover:bg-[#FF4240] text-white border-none rounded-lg px-5 h-8 shadow-none ">
+                    Register Now!
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <!-- Card 2 -->
+        <div class="relative min-h-[240px] md:min-h-[338px] rounded-xl overflow-hidden flex items-end">
+
+            <img src="images/3.png"
+                alt="Teenage hockey players playing a match"
+                class="absolute inset-0 w-full h-full object-cover">
+
+            <div class="absolute inset-0 bg-black/50"></div>
+
+            <!-- Card Content -->
+            <div class="relative z-10 p-6 md:p-8 text-white">
+
+                <h3 class="text-xl md:text-2xl font-extrabold mb-3">
+                    Teenager Program
+                </h3>
+
+                <p class="text-xs md:text-sm leading-6 mb-4 max-w-md">
+                    Take your hockey skills further with advanced drills,
+                    match preparation and team-based training that
+                    develops confidence and competitive ability.
+                </p>
+
+                <a href="#contact"
+                    class="btn btn-sm bg-[#FF4240] hover:bg-[#FF4240] text-white border-none rounded-lg px-5 h-8 shadow-none">
+                    Register Now!
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <!-- Card 3 -->
+        <div class="relative md:col-span-2 min-h-[240px] md:min-h-[450px] rounded-xl overflow-hidden flex items-end">
+
+            <img src="images/4.png"
+                alt="Professional hockey player competing"
+                class="absolute inset-0 w-full h-full object-cover">
+
+            <div class="absolute inset-0 bg-black/50"></div>
+
+            <!-- Card Content -->
+            <div class="relative z-10 p-6 md:p-8 text-white">
+
+                <h3 class="text-xl md:text-2xl font-extrabold mb-3">
+                    Professional Program
+                </h3>
+
+                <p class="text-xs md:text-sm leading-6 mb-4 max-w-xl">
+                    Prepare for competitive hockey with intensive
+                    training, expert coaching, tactical development
+                    and performance-focused practice sessions.
+                </p>
+
+                <a href="#contact"
+                    class="btn btn-sm bg-[#FF4240] hover:bg-[#FF4240] text-white border-none rounded-lg px-5 h-8 shadow-none">
+                    Register Now!
+                </a>
+
+            </div>
+
+        </div>
+
+
+    </div>
+
+    </section>
+
+    <!-- Our New Products Section -->
+
+    <section id="products" class="max-w-7xl mx-auto px-5 py-12 md:py-16 border-b border-dashed border-[#E7E7E7]">
+
+    <!-- Section Heading -->
+    <div class="text-center mb-8 md:mb-10">
+
+        <h2 class="text-2xl md:text-3xl font-extrabold text-[#131318] mb-4">
+            Our New Products
+        </h2>
+
+        <p class="text-sm text-[#131318]/60 leading-6 max-w-2xl mx-auto">
+            Explore our collection of hockey equipment, team accessories
+            and sports essentials. Find quality products to support
+            your training and match-day performance.
+        </p>
+
+    </div>
+
+
+    <!-- Products Grid -->
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+
+        <!-- Product 1-->
+        <div class="border border-[#E7E7E7] rounded-xl p-4 flex flex-col sm:flex-row gap-5">
+
+            <div class="sm:w-36 sm:h-36 w-full h-40 shrink-0">
+                <img src="images/5.png"
+                    alt="World Cup flags football"
+                    class="w-full h-full object-cover rounded-lg">
+            </div>
+
+            <!-- Product Details -->
+            <div class="flex flex-col justify-center flex-1">
+
+                <!-- Rating and Product Information -->
+                <div class="flex items-center flex-wrap gap-4 text-xs text-[#131318]/60 mb-3">
+
+                    <span class="flex items-center gap-1">
+                        <i class="fa-solid fa-star text-[#F99808]"></i>
+                        5.0
+                    </span>
+                    <span>20</span>
+                    <span>200</span>
+
+                </div>
+
+                <h3 class="text-base font-extrabold text-[#131318] mb-2">
+                    World Cup Flags Football
+                </h3>
+
+                <p class="text-xs text-[#131318]/60 leading-5 mb-3">
+                    Show your team spirit with football accessories
+                    designed for hockey and sports enthusiasts.
+                </p>
+
+                <!-- Price and Delivery -->
+                <div class="flex flex-wrap items-center gap-3 text-xs">
+
+                    <span class="font-extrabold text-[#FF4240]">
+                        Price - $22.00
+                    </span>
+                    <span class="text-[#131318]/60">
+                        <i class="fa-solid fa-truck-fast mr-1"></i>
+                        Delivery Fee : Free
+                    </span>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Product 2 -->
+        <div class="border border-[#E7E7E7] rounded-xl p-4 flex flex-col sm:flex-row gap-5">
+
+            <div class="sm:w-36 sm:h-36 w-full h-40 shrink-0">
+                <img src="images/6.png"
+                    alt="Sports team flags"
+                    class="w-full h-full object-cover rounded-lg">
+            </div>
+
+            <div class="flex flex-col justify-center flex-1">
+
+                <div class="flex items-center flex-wrap gap-4 text-xs text-[#131318]/60 mb-3">
+
+                    <span class="flex items-center gap-1">
+                        <i class="fa-solid fa-star text-[#F99808]"></i>
+                        5.0
+                    </span>
+                    <span>20</span>
+                    <span>200</span>
+
+                </div>
+
+                <h3 class="text-base font-extrabold text-[#131318] mb-2">
+                    World Cup Flags Football
+                </h3>
+
+                <p class="text-xs text-[#131318]/60 leading-5 mb-3">
+                    Celebrate international sports with colorful
+                    team flags and football accessories.
+                </p>
+
+                <div class="flex flex-wrap items-center gap-3 text-xs">
+
+                    <span class="font-extrabold text-[#FF4240]">
+                        Price - $22.00
+                    </span>
+                    <span class="text-[#131318]/60">
+                        <i class="fa-solid fa-truck-fast mr-1"></i>
+                        Delivery Fee : Free
+                    </span>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Product 3 -->
+        <div class="border border-[#E7E7E7] rounded-xl p-4 flex flex-col sm:flex-row gap-5">
+
+            <div class="sm:w-36 sm:h-36 w-full h-40 shrink-0">
+                <img src="images/7.png"
+                    alt="Hockey sports cap"
+                    class="w-full h-full object-cover rounded-lg">
+            </div>
+
+            <div class="flex flex-col justify-center flex-1">
+
+                <div class="flex items-center flex-wrap gap-4 text-xs text-[#131318]/60 mb-3">
+
+                    <span class="flex items-center gap-1">
+                        <i class="fa-solid fa-star text-[#F99808]"></i>
+                        5.0
+                    </span>
+                    <span>20</span>
+                    <span>200</span>
+
+                </div>
+
+                <h3 class="text-base font-extrabold text-[#131318] mb-2">
+                    Cap For Hockeys
+                </h3>
+
+                <p class="text-xs text-[#131318]/60 leading-5 mb-3">
+                    Complete your sports look with a comfortable
+                    cap for training sessions and everyday wear.
+                </p>
+
+                <div class="flex flex-wrap items-center gap-3 text-xs">
+
+                    <span class="font-extrabold text-[#FF4240]">
+                        Price - $22.00
+                    </span>
+                    <span class="text-[#131318]/60">
+                        <i class="fa-solid fa-truck-fast mr-1"></i>
+                        Delivery Fee : Free
+                    </span>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- Product 4: World Cup Flags Football -->
+        <div class="border border-[#E7E7E7] rounded-xl p-4 flex flex-col sm:flex-row gap-5">
+
+            <div class="sm:w-36 sm:h-36 w-full h-40 shrink-0">
+                <img src="images/8.png"
+                    alt="Hockey sports jersey"
+                    class="w-full h-full object-cover rounded-lg">
+            </div>
+
+            <div class="flex flex-col justify-center flex-1">
+
+                <div class="flex items-center flex-wrap gap-4 text-xs text-[#131318]/60 mb-3">
+
+                    <span class="flex items-center gap-1">
+                        <i class="fa-solid fa-star text-[#F99808]"></i>
+                        5.0
+                    </span>
+                    <span>20</span>
+                    <span>200</span>
+
+                </div>
+
+                <h3 class="text-base font-extrabold text-[#131318] mb-2">
+                    World Cup Flags Football
+                </h3>
+
+                <p class="text-xs text-[#131318]/60 leading-5 mb-3">
+                    Discover sports accessories that bring
+                    energy and excitement to every match.
+                </p>
+
+                <div class="flex flex-wrap items-center gap-3 text-xs">
+
+                    <span class="font-extrabold text-[#FF4240]">
+                        Price - $22.00
+                    </span>
+                    <span class="text-[#131318]/60">
+                        <i class="fa-solid fa-truck-fast mr-1"></i>
+                        Delivery Fee : Free
+                    </span>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- Product 5 -->
+        <div class="border border-[#E7E7E7] rounded-xl p-4 flex flex-col sm:flex-row gap-5">
+
+            <div class="sm:w-36 sm:h-36 w-full h-40 shrink-0">
+                <img src="images/9.png"
+                    alt="Sports equipment bag"
+                    class="w-full h-full object-cover rounded-lg">
+            </div>
+
+            <div class="flex flex-col justify-center flex-1">
+
+                <div class="flex items-center flex-wrap gap-4 text-xs text-[#131318]/60 mb-3">
+
+                    <span class="flex items-center gap-1">
+                        <i class="fa-solid fa-star text-[#F99808]"></i>
+                        5.0
+                    </span>
+                    <span>20</span>
+                    <span>200</span>
+
+                </div>
+
+                <h3 class="text-base font-extrabold text-[#131318] mb-2">
+                    World Cup Flags Football
+                </h3>
+
+                <p class="text-xs text-[#131318]/60 leading-5 mb-3">
+                    Get ready for your next sporting event
+                    with practical team and match-day accessories.
+                </p>
+
+                <div class="flex flex-wrap items-center gap-3 text-xs">
+
+                    <span class="font-extrabold text-[#FF4240]">
+                        Price - $22.00
+                    </span>
+                    <span class="text-[#131318]/60">
+                        <i class="fa-solid fa-truck-fast mr-1"></i>
+                        Delivery Fee : Free
+                    </span>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- Product 6 -->
+        <div class="border border-[#E7E7E7] rounded-xl p-4 flex flex-col sm:flex-row gap-5">
+
+            <div class="sm:w-36 sm:h-36 w-full h-40 shrink-0">
+                <img src="images/10.png"
+                    alt="Hockey sports accessories"
+                    class="w-full h-full object-cover rounded-lg">
+            </div>
+
+            <div class="flex flex-col justify-center flex-1">
+
+                <div class="flex items-center flex-wrap gap-4 text-xs text-[#131318]/60 mb-3">
+
+                    <span class="flex items-center gap-1">
+                        <i class="fa-solid fa-star text-[#F99808]"></i>
+                        5.0
+                    </span>
+                    <span>20</span>
+                    <span>200</span>
+
+                </div>
+
+                <h3 class="text-base font-extrabold text-[#131318] mb-2">
+                    World Cup Flags Football
+                </h3>
+
+                <p class="text-xs text-[#131318]/60 leading-5 mb-3">
+                    Find the sports essentials you need
+                    to enjoy every training session and match.
+                </p>
+
+                <div class="flex flex-wrap items-center gap-3 text-xs">
+
+                    <span class="font-extrabold text-[#FF4240]">
+                        Price - $22.00
+                    </span>
+                    <span class="text-[#131318]/60">
+                        <i class="fa-solid fa-truck-fast mr-1"></i>
+                        Delivery Fee : Free
+                    </span>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+    </div>
+
+    </section>
+
+
+
+
+
+
+</main>
+
+
+
+    
+    
+    
+    <footer>
+
+    </footer>
+
+
+</body>
+</html>
